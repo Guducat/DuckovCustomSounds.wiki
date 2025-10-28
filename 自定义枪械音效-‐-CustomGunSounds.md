@@ -8,14 +8,14 @@
 - 枪械换弹
 - 枪械换弹结束
 
-在DuckovCustomSounds模组根目录下创建：
+在DuckovCustomSounds模组根目录下创建`CustomGunSounds`目录，目录中放置枪械声音：
 
 ```
 DuckovCustomSounds/
 └── CustomGunSounds/ 
     ├── 258.mp3          # 枪械ID，这里是mp7
     ├── 655.ogg          # 枪械ID，这里是MP5
-    └── ak47.mp3         # 当无法匹配到ak47的ID时会回退到通用音效，但不推荐，ak103也会回退到这个音效
+    └── ak47.mp3         # 当无法匹配到ak47的ID时会回退到枪族通用音效，但不推荐，例如ak103也会回退到这个音效
 ```
 
 ### 2. 支持的音频格式
