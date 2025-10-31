@@ -11,7 +11,7 @@
 - 撤离相关：倒计时提示音与成功提示音（Extraction/，见下）
 - BossBGM：为特定BOSS播放专属BGM（BossBGM/，见下）
 - 播放控制：基地界面可切换上一首/下一首；支持自动切歌、随机；音量随“音乐”滑块
-- 说明：场景BGM与BossBGM为独立子模块；本文含简要指引，完整细节见相应目录下的 README
+- 说明：场景BGM与BossBGM为独立子模块；完整细节见下。
 
 涉及的文件夹（相对于资源包根目录 DuckovCustomSounds/）
 ```
