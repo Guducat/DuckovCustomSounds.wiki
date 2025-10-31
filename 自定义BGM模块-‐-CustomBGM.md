@@ -129,3 +129,141 @@ DuckovCustomSounds/
 - 与场景BGM/BossBGM并用时，优先级：BossBGM > 场景BGM > 基地/标题BGM
 - 文件名尽量使用半角连字符“-”分隔“曲名 - 作者”；避免使用中文破折号或下划线
 - 建议音频规范：44.1k/48kHz，16bit，合理响度，避免削波
+
+# BossBGM 资源包制作说明
+
+为特定 BOSS 播放专属背景音乐。系统会根据与玩家的距离在靠近时淡入、远离时淡出；同时存在多个 BOSS 时，会自动选择“更有资格”的那位播放，其余静音等待。
+
+---
+
+## 适用对象
+- 面向“资源包作者/整合作者”。不需要了解游戏代码，只需按文档准备音频与文件名即可。
+- 不包含开发者/调试接口说明（这些在v2.x源码中）。
+
+---
+
+## 功能与优先级
+- BOSS 识别：自动发现带有 boss 标识的敌人并尝试播放其专属 BGM。
+- 距离触发：玩家距离小于触发距离时淡入；超出触发距离或离开场景时淡出并停止。
+- 切换规则：多个 BOSS 同时存在时，仅播放“当前有效 BOSS”的音乐；内置抖动抑制与最小间隔，避免频繁切换。
+- 优先级：BossBGM > 场景BGM > 基地/标题BGM。BossBGM 播放时，其它 BGM 会让位。
+- 音量与总线：默认走 Music 总线，跟随游戏“音乐”音量滑块。
+
+---
+
+## 文件夹结构
+```
+DuckovCustomSounds/
+└── BossBGM/
+    ├── config.json          # 可选，高级参数；首次运行会自动生成
+    ├── default_boss.mp3     # 通用回退（当找不到专属文件时使用）
+    ├── BALeader.mp3         # 例：Cname_BALeader → BALeader.mp3
+    ├── Boss_Sniper.ogg      # 例：Cname_Boss_Sniper → Boss_Sniper.ogg
+    └── ServerGuardian.flac  # 例：Cname_ServerGuardian → ServerGuardian.flac
+```
+
+---
+
+## 命名规则
+- 取敌人 `NameKey` 去掉前缀 `Cname_` 作为文件名（不区分大小写）。
+  - 例如：`Cname_BALeader` → `BALeader.mp3`
+  - 例如：`Cname_Boss_Sniper` → `Boss_Sniper.ogg`
+- 回退文件：若没有找到对应 BOSS 的专属文件，则使用 `default_boss.*`；若连回退也不存在，则不播放。
+
+---
+
+## 支持格式与建议
+- 支持：MP3 / WAV / OGG / FLAC
+- 建议：
+  - 采样率 44.1kHz 或 48kHz，16bit
+  - 时长不做硬性限制；建议循环或可长时间聆听的编曲
+  - 控制响度，避免削波。参考混音目标 -14 LUFS（非强制）
+  - 尽量控制单文件体积（建议 ≤10MB），以减少加载和切换的顿挫
+
+---
+
+## 快速开始
+1) 在 `BossBGM/` 放入 `default_boss.mp3` 作为通用回退
+2) 根据目标 BOSS 的 `NameKey` 去掉 `Cname_` 前缀命名对应文件（如 `BALeader.mp3`）
+3) 进入游戏靠近 BOSS，听是否正确播放；查看控制台 `[BossBGM]` 日志可确认匹配情况
+
+---
+
+## 配置（ModConfig 与 config.json）
+
+**ModConfig（游戏内菜单）**
+- 启用 BossBGM
+- 触发距离：10–200（默认 40）
+
+**高级配置（`BossBGM/config.json`）**
+- 首次运行自动生成，以下为主要字段（默认值仅供参考）：
+```json
+{
+  "fadeDuration": 2.0,              // 淡入/淡出时长（秒）
+  "updateInterval": 0.1,            // 控制器刷新间隔（秒）
+  "managerUpdateInterval": 0.5,     // 管理器选择“当前BOSS”的刷新间隔（秒）
+  "minSwitchIntervalSeconds": 2.0,  // 在不同BOSS间切换的最短间隔（秒）
+  "minDistanceDeltaToSwitch": 5.0,  // 切换所需的最小距离优势（米）
+  "resumePlaybackEnabled": true,    // 重新激活时是否尝试从上次进度恢复
+  "delayedStopEnabled": true,       // 离开后延迟停止（避免瞬时抖动）
+  "delayedStopSeconds": 1.0,        // 延迟停止时长（秒）
+  "bossDeathFadeOutSeconds": 3.0    // BOSS 死亡时的淡出时长（秒）
+}
+```
+
+说明
+- ModConfig 负责“是否启用、触发距离”这类面向玩家的设置；
+- config.json 负责淡入淡出与切换策略等高级细节，不建议频繁改动；
+- 修改后无需重启即可生效（少量参数可能在下一次播放时生效）。
+
+---
+
+## 播放行为（你将听到什么）
+- 接近 BOSS → 渐入（音量上升到工作电平）
+- 远离或失去目标 → 渐出（音量下降至 0 后停止）
+- 多个 BOSS 存在 → 仅播放一个；需要有明显距离优势才会切换，且切换频率受最小间隔限制
+- 场景切换 / 关卡卸载 → 自动停止并清理
+
+---
+
+## 示例清单
+```
+BossBGM/
+├── default_boss.mp3
+├── BALeader.mp3
+├── Boss_Sniper.ogg
+└── ServerGuardian.flac
+```
+
+---
+
+## 常见问题
+- 听不到 BOSS 音乐？
+  - 是否放在 `DuckovCustomSounds/BossBGM/`，且文件名与 `NameKey`（去掉 `Cname_`）匹配
+  - 是否至少存在一个文件（专属或 `default_boss.*`）
+  - ModConfig 中是否启用 BossBGM；触发距离是否过小
+  - 查看控制台 `[BossBGM]` 日志确认匹配与播放状态
+- 多个 BOSS 时为何不总是切过去？
+  - 为避免来回抖动，系统设置了“最小切换间隔”和“最小距离优势”门槛；可在 config.json 调整
++- 音量不一致？
+  - 音量随“音乐”滑块；建议在导出时统一响度，避免素材间差异过大
+
+---
+
+## 制作建议
+- 建议循环段自然衔接；如不能无缝循环，确保段尾不突兀
+- 素材层级简洁，避免过多超低频/超高频能量造成混浊或刺耳
+- 对长时素材可考虑单声道或较低比特率的 MP3/OGG，减小体积
+
+---
+
+## 日志与排查
+- 控制台日志前缀：`[BossBGM]`
+- 常见日志：
+  - “初始化完成，找到 N 个音乐文件”——扫描成功
+  - “匹配到 BOSS 音乐: Cname_xxx → File”——命名匹配成功
+  - “切换/停止”——表示优先级或距离触发的结果
+
+---
+
+如需更全面的技术细节（例如事件时序、控制器状态机），请入群询问作者，这些细节对资源包作者应该不是必需。
