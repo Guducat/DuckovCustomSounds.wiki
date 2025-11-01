@@ -5,6 +5,8 @@
 
 本页是Wiki主页，请在右侧跳转各帮助文档章节
 
+## 或是访问 https://guducat.github.io/DuckovCustomSounds/ 鸭科夫自定义音效音乐Mod文档
+
 ---
 
 ![订阅](https://img.shields.io/steam/subscriptions/3592591001?style=for-the-badge&label=订阅&color=b4e419) ![下载](https://img.shields.io/steam/downloads/3592591001?style=for-the-badge&label=下载&color=00adb5) ![浏览量](https://img.shields.io/steam/views/3592591001?style=for-the-badge&label=浏览量&color=ff5719) ![模组大小](https://img.shields.io/steam/size/3592591001?style=for-the-badge&label=模组大小&color=2ea043) ![发布日期](https://img.shields.io/steam/release-date/3592591001?style=for-the-badge&label=发布日期&color=ffb300) ![更新日期](https://img.shields.io/steam/update-date/3592591001?style=for-the-badge&label=更新日期&color=515de9)
@@ -61,7 +63,7 @@
 ***
 
 ## 🎁 作者提供的丐版资源包(供测试与自行修改使用)
-[蓝奏云-10月27日23时50分版本](https://guducat.lanzoul.com/iyxyE39i2cid) ，更新了脚步声与吃东西声音的示例文件，请考虑下载覆盖
+[蓝奏云-10月27日23时50分版本]() ，更新了脚步声与吃东西声音的示例文件，请考虑下载覆盖
 音效请解压在**游戏根目录**(*Escape from Duckov/DuckovCustomSounds/...*)下，确保结果与github文档一致。
 **额外说明**：资源包仅作演示，请自行修改。目前包括：DeltaForce 音效、阿萨拉小兵语音、罐头笑声、专业配音员手雷掷出声、优质战士、电棍、Minecraft。
 # ⚠️ 务必删除：“Escape from Duckov\DuckovCustomSounds\CustomFootStepSounds\player\"这整个player文件夹！否则很吵！
